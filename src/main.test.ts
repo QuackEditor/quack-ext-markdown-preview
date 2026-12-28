@@ -6,6 +6,8 @@ test("previews the clicked tab even when another document is active", async () =
   editor.setDocument(path, "# Draft", { active: false })
   await run("preview", { kind: "tab", path })
   assert.equal(editor.pages[0]?.title, path)
+  assert.equal(editor.pages[0]?.tab?.path, path)
+  assert.equal(editor.pages[0]?.tab?.refresh, "preview")
   assert.equal(editor.pages[0]?.markdown, "# Draft")
 })
 
@@ -44,4 +46,15 @@ test("warns instead of truncating an oversized preview", async () => {
   await run("preview")
   assert.equal(editor.pages.length, 0)
   assert.equal(editor.notices[0]?.text, "Markdown previews are limited to 256 KiB.")
+})
+
+test("refreshes the same preview with the latest unsaved text", async () => {
+  const path = "notes.md"
+  editor.setFile(path, "Saved")
+  await run("preview", { kind: "file", path })
+  editor.setDocument(path, "New draft")
+  await run("preview", { kind: "tab", path })
+  assert.equal(editor.pages[0]?.tab?.path, path)
+  assert.equal(editor.pages[1]?.tab?.path, path)
+  assert.equal(editor.pages[1]?.markdown, "New draft")
 })

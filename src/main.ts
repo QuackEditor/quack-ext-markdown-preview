@@ -21,6 +21,7 @@ export function activate(): void {
         const markdown = await readMarkdown(path, signal)
         await showPage({
           title: path,
+          tab: { path, refresh: "preview" },
           markdown,
           actions: [{ label: "Open source", path }],
         })

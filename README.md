@@ -4,7 +4,9 @@ Right-click an `.md` tab or a Markdown file in the project tree and choose **Mar
 
 Quack renders the page with its built-in Markdown renderer. The preview includes unsaved changes in loaded documents. For a closed file, it reads the saved copy without opening a new tab.
 
-Choose **Open source** to edit the file, or close the preview to return to the previous tab. Run the command again to refresh the preview.
+Switch between the file and its **Preview** tab. Each time you return to the preview, Quack refreshes it with the latest text and keeps your scroll position. **Open source** takes you to the file. Running the command again reuses the same preview tab.
+
+Preview tabs last until you close them or leave the project. Older versions of Quack show the preview over the editor. On those versions, run the command again to refresh it.
 
 ## Install
 
