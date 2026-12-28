@@ -11,7 +11,6 @@ Quack is a code editor. This folder is an extension for it, written in TypeScrip
 
 `check` builds the extension and compares it with `quack.json`. It checks types only if TypeScript is installed, in `node_modules` or on `PATH`. If it reports `"types": "skipped"`, the types have not been checked. Run `bun install` to install TypeScript.
 
-`examples/` holds complete extensions to learn from. They are not part of this one.
 
 ## Rules
 

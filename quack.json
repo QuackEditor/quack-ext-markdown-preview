@@ -1,20 +1,25 @@
 {
   "$schema": "./.quack/manifest.schema.json",
-  "id": "example.my-extension",
-  "name": "Word Count",
-  "version": "0.1.1",
-  "description": "Count the words in the current document, including unsaved edits.",
+  "id": "quack.markdown-preview",
+  "name": "Markdown Preview",
+  "version": "0.1.0",
+  "description": "Right-click a Markdown tab or file to preview it in Quack, including unsaved edits.",
   "author": "QuackEditor",
   "license": "MIT",
   "categories": ["Writing", "Productivity"],
-  "icon": "assets/word-count.png",
-  "screenshots": ["assets/word-count-notice.png"],
-  "api": 1,
+  "icon": "assets/markdown.png",
+  "screenshots": ["assets/preview-2x.png", "assets/tab-menu-2x.png", "assets/file-menu-2x.png"],
+  "api": 4,
   "main": "src/main.ts",
   "commands": {
-    "count": { "title": "Count Words" }
+    "preview": {
+      "title": "Open preview",
+      "menus": ["tab", "file"],
+      "when": { "extensions": [".md"] }
+    }
   },
   "permissions": {
-    "documents": "read"
+    "documents": "read",
+    "project": "read"
   }
 }
